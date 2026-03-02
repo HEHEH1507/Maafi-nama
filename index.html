@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Love 🌌💖</title>
+
+<style>
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: radial-gradient(ellipse at bottom, #0d1b2a 0%, #000000 100%);
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: transparent url('https://www.transparenttextures.com/patterns/stardust.png') repeat;
+    animation: moveStars 60s linear infinite;
+    opacity: 0.6;
+    z-index: -1;
+}
+
+@keyframes moveStars {
+    from { background-position: 0 0; }
+    to { background-position: 1000px 1000px; }
+}
+
+.page {
+    display: none;
+    min-height: 100vh;
+    padding: 40px 20px;
+}
+
+.active {
+    display: block;
+}
+
+button {
+    padding: 12px 25px;
+    margin: 15px;
+    border-radius: 25px;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    background: #ff4b5c;
+    color: white;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+.collage {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    max-width: 900px;
+    margin: auto;
+}
+
+.collage img {
+    width: 100%;
+    border-radius: 15px;
+}
+
+#sorryNote {
+    padding: 25px;
+    border-radius: 20px;
+    max-width: 600px;
+    margin: auto;
+    background: rgba(255,255,255,0.1);
+}
+
+#countdown {
+    font-size: 20px;
+    margin-top: 15px;
+    color: #ff9ecf;
+}
+
+.loveText {
+    position: fixed;
+    font-size: 60px;
+    color: #ff4b5c;
+    top: 40%;
+    width: 100%;
+    text-align: center;
+    animation: fadeLove 3s ease forwards;
+}
+
+@keyframes fadeLove {
+    from { opacity: 0; transform: scale(0.5); }
+    to { opacity: 1; transform: scale(1.2); }
+}
+
+/* Hug Page Styling */
+.hugContainer {
+    position: relative;
+    height: 300px;
+}
+
+#noBtn {
+    position: absolute;
+}
+
+.heart {
+    position: fixed;
+    color: pink;
+    font-size: 20px;
+    animation: floatUp 4s linear forwards;
+}
+
+@keyframes floatUp {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(-400px); opacity: 0; }
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+    <source src="https://drive.google.com/uc?export=download&id=1TqHBy5LWI3QIgCxAo1jc3l2G9x6nQ6k7" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+    <h2>Enter The Special Password 💌</h2>
+    <input type="password" id="password" placeholder="Her Nickname ❤️">
+    <br>
+    <button onclick="checkPassword()">Unlock 💖</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+    <h2>Our Beautiful Memories 📸</h2>
+    <div id="countdown"></div>
+
+    <div class="collage">
+        <img src="https://drive.google.com/thumbnail?id=13gvQlLeFVMrMeMmCUU2y2Jp8gmbq8Uc_&sz=s900">
+        <img src="https://drive.google.com/thumbnail?id=14TRZZv443fWLeRy6DXHtTYdpTh3txdKL&sz=s900">
+        <img src="https://drive.google.com/thumbnail?id=1NM3YBRIVy3TJ5IYTK8bbjz_l3zCjDWJx&sz=s900">
+        <img src="https://drive.google.com/thumbnail?id=1PrhJeobIevw5-h1zY83h3maWOl0r_nf6&sz=s900">
+    </div>
+
+    <button onclick="nextPage(3)">Next 💕</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+    <h2>My Deepest Sorry 💖</h2>
+
+    <div id="sorryNote">
+        <p>
+       I am extremely sorry for everything i did for being rude for making u feel hurt.
+       bss m bht gndi overthiking krra tha to i felt ki sleeping would be a better option sorry for being soo selfish nd not thinking about u.Ik i am not perfect for u(even as a person)
+       but i"ll try to give u the best version of me I am extremely sorry for making u cry 
+       i"m sorrowful for that since i got to know that i made u cry but i promise that i"ll try my best to not do that again. 
+       Nd again sorry for not being able to be the man as u wanted 
+        <br><br>
+        Yours truly,<br>
+        Yash 💕
+        </p>
+    </div>
+
+    <button onclick="nextPage(4)">Next 🤍</button>
+</div>
+
+<!-- PAGE 4 (HUG PAGE) -->
+<div class="page" id="page4">
+    <h1>Will You Give Me A Hug? 🤗💞</h1>
+
+    <div class="hugContainer">
+        <button onclick="giveHug()">YESSSS 🤗</button>
+        <button id="noBtn" onmouseover="moveNo()">No 😝</button>
+    </div>
+</div>
+
+<script>
+
+const correctPassword = "Jenni_mybbygirll06";
+const meetDate = new Date("2025-10-17");
+
+function checkPassword() {
+    const input = document.getElementById("password").value;
+    if (input === correctPassword) {
+        showPage(2);
+        document.getElementById("bgMusic").play().catch(()=>{});
+        startCountdown();
+    } else {
+        alert("Wrong password 😢");
+    }
+}
+
+function showPage(num) {
+    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+    document.getElementById("page"+num).classList.add("active");
+}
+
+function nextPage(num){
+    showPage(num);
+}
+
+function startCountdown(){
+    setInterval(()=>{
+        const now = new Date();
+        const diff = now - meetDate;
+
+        const days = Math.floor(diff / (1000*60*60*24));
+        const hours = Math.floor((diff / (1000*60*60)) % 24);
+        const minutes = Math.floor((diff / (1000*60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        document.getElementById("countdown").innerHTML =
+            "Together for: " + days + " days " +
+            hours + " hrs " +
+            minutes + " mins " +
+            seconds + " secs 💕";
+    },1000);
+}
+
+function giveHug(){
+    const text=document.createElement("div");
+    text.className="loveText";
+    text.innerHTML="I LOVE YOU MERI JAAN 🤍";
+    document.body.appendChild(text);
+
+    for(let i=0;i<30;i++){
+        setTimeout(createHeart,i*100);
+    }
+
+    setTimeout(()=>text.remove(),4000);
+}
+
+function moveNo(){
+    const btn=document.getElementById("noBtn");
+    btn.style.top=Math.random()*200+"px";
+    btn.style.left=Math.random()*200+"px";
+}
+
+function createHeart(){
+    const heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="💖";
+    heart.style.left=Math.random()*window.innerWidth+"px";
+    heart.style.bottom="0px";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),4000);
+}
+
+</script>
+
+</body>
+</html>
